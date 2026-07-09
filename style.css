@@ -1,0 +1,526 @@
+/* ==========================
+   CONFIGURACIÓN GENERAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:linear-gradient(to bottom,#020111,#091b3d,#143d72);
+
+}
+
+.contenedor{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+/* ==========================
+   ESTRELLAS
+========================== */
+
+.estrella{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:parpadear 3s infinite ease-in-out;
+
+}
+
+@keyframes parpadear{
+
+    0%{
+
+        opacity:.3;
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        opacity:1;
+        transform:scale(1.5);
+
+    }
+
+    100%{
+
+        opacity:.3;
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================
+   PANTALLA INICIAL
+========================== */
+
+.pantalla-inicial{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:35px;
+
+    transition:1.2s;
+
+    z-index:20;
+
+}
+
+.ocultar{
+
+    opacity:0;
+
+    visibility:hidden;
+
+}
+
+.titulo{
+
+    color:white;
+
+    font-size:3rem;
+
+    margin-bottom:25px;
+
+}
+
+.mensaje{
+
+    color:#eeeeee;
+
+    max-width:700px;
+
+    line-height:1.8;
+
+    font-size:1.2rem;
+
+    margin-bottom:40px;
+
+}
+
+#abrirRegalo{
+
+    padding:16px 34px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:white;
+
+    cursor:pointer;
+
+    font-size:1.1rem;
+
+    transition:.3s;
+
+}
+
+#abrirRegalo:hover{
+
+    transform:scale(1.06);
+
+}
+
+/* ==========================
+   ESCENA
+========================== */
+
+.escena{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ==========================
+   ROSA
+========================== */
+
+.rosa{
+
+    opacity:0;
+
+    transition:1s;
+
+}
+
+.mostrarRosa{
+
+    opacity:1;
+
+}
+
+#rosaSVG{
+
+    overflow:visible;
+
+}
+
+#tallo{
+
+    stroke-dasharray:320;
+
+    stroke-dashoffset:320;
+
+}
+
+#hojaIzquierda,
+#hojaDerecha{
+
+    opacity:0;
+
+    transform-origin:center;
+
+    transform:scale(0);
+
+}
+
+#flor{
+
+    opacity:0;
+
+    transform-origin:center;
+
+    transform:scale(0);
+
+}
+
+/* Animaciones */
+
+.animarTallo{
+
+    animation:dibujarTallo 2.4s forwards;
+
+}
+
+@keyframes dibujarTallo{
+
+    to{
+
+        stroke-dashoffset:0;
+
+    }
+
+}
+
+.animarHoja{
+
+    animation:aparecerHoja .8s forwards;
+
+}
+
+@keyframes aparecerHoja{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(0);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+.animarFlor{
+
+    animation:florecer 1.2s forwards;
+
+}
+
+@keyframes florecer{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(0);
+
+    }
+
+    70%{
+
+        opacity:1;
+
+        transform:scale(1.15);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================
+   MENSAJE ROSA
+========================== */
+
+.mensaje-rosa{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:8%;
+
+    transform:translateX(-50%);
+
+    color:white;
+
+    text-align:center;
+
+    line-height:1.8;
+
+    font-size:1.35rem;
+
+    opacity:0;
+
+    transition:1.5s;
+
+    width:90%;
+
+    max-width:850px;
+
+}
+
+.mostrarMensaje{
+
+    opacity:1;
+
+}
+
+/* ==========================
+   PÉTALOS
+========================== */
+
+.petalos{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+.petalo{
+
+    position:absolute;
+
+    width:12px;
+
+    height:18px;
+
+    background:#ff5d9e;
+
+    border-radius:60% 60% 60% 60%;
+
+    animation:caer linear forwards;
+
+}
+
+@keyframes caer{
+
+    from{
+
+        transform:translateY(-40px) rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(110vh) rotate(720deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+   PANTALLA FINAL
+========================== */
+
+.pantalla-final{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.88);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:1.5s;
+
+}
+
+.mostrarFinal{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+#textoFinal{
+
+    color:white;
+
+    font-size:2rem;
+
+    line-height:1.8;
+
+    white-space:pre-line;
+
+    max-width:850px;
+
+}
+
+#reiniciar{
+
+    margin-top:45px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:35px;
+
+    background:white;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:opacity 1s;
+
+}
+
+.mostrarBoton{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .titulo{
+
+        font-size:2.2rem;
+
+    }
+
+    .mensaje{
+
+        font-size:1rem;
+
+    }
+
+    .mensaje-rosa{
+
+        font-size:1.1rem;
+
+    }
+
+    #textoFinal{
+
+        font-size:1.4rem;
+
+    }
+
+    #rosaSVG{
+
+        width:180px;
+        height:270px;
+
+    }
+
+}

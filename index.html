@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Sarita 💘</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- Estrellas (JavaScript las crea automáticamente) -->
+
+
+
+        <!-- Pantalla inicial -->
+
+        <section class="pantalla-inicial">
+
+            <h1 class="titulo">
+                Feliz Cumple Sarita 💘
+            </h1>
+
+            <p class="mensaje">
+
+                Espero que hoy sonrías muchísimo y que disfrutes cada momento de este día.
+
+                <br><br>
+
+                Gracias por tu amistad; de verdad la valoro mucho y espero que sigamos compartiendo muchos momentos más. 💘
+
+            </p>
+
+            <button id="abrirRegalo">
+
+                🎁 Abrir tu regalo
+
+            </button>
+
+        </section>
+
+
+
+        <!-- Escena de la rosa -->
+
+        <section class="escena">
+
+            <div class="rosa">
+
+                <svg id="rosaSVG"
+                     width="240"
+                     height="360"
+                     viewBox="0 0 240 360"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <!-- Tallo -->
+                    <path
+                        id="tallo"
+                        d="M120 330
+                           C120 285 120 235 120 175
+                           C120 150 120 130 120 105"
+                        fill="none"
+                        stroke="#2E8B57"
+                        stroke-width="6"
+                        stroke-linecap="round" />
+
+                    <!-- Hoja izquierda -->
+                    <path
+                        id="hojaIzquierda"
+                        d="M120 235
+                           C80 215 75 180 112 195
+                           C118 205 120 220 120 235"
+                        fill="#43A047"/>
+
+                    <!-- Hoja derecha -->
+                    <path
+                        id="hojaDerecha"
+                        d="M120 185
+                           C160 170 168 140 132 150
+                           C126 162 122 172 120 185"
+                        fill="#43A047"/>
+
+                    <!-- Flor -->
+
+                    <g id="flor">
+
+                        <ellipse cx="120" cy="92" rx="18" ry="30" fill="#E91E63"/>
+
+                        <ellipse cx="103" cy="104" rx="16" ry="24" fill="#EC407A"/>
+
+                        <ellipse cx="137" cy="104" rx="16" ry="24" fill="#EC407A"/>
+
+                        <ellipse cx="120" cy="118" rx="16" ry="18" fill="#D81B60"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Mensaje de la rosa -->
+
+        <section class="mensaje-rosa">
+
+            <p id="textoRosa">
+
+                Quería regalarte una rosa que nunca se marchitara...
+
+                <br><br>
+
+                Aunque todavía no encuentro una que sea tan bonita como tú. 💘
+
+            </p>
+
+        </section>
+
+
+
+        <!-- Pétalos -->
+
+        <div class="petalos"></div>
+
+
+
+        <!-- Pantalla final -->
+
+        <section class="pantalla-final">
+
+            <p id="textoFinal"></p>
+
+            <button id="reiniciar">
+
+                🌹 Ver nuevamente
+
+            </button>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
